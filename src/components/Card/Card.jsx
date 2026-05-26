@@ -1,21 +1,55 @@
-import "./Card.css";
+import {
+  Card,
+  CardContent,
+  CardMedia,
+  Typography,
+  Button
+} from "@mui/material";
 
-function Card({ title, description, image }) {
+function ProfileCard({ title, description, image }) {
+
   function handleClick() {
     alert(title);
   }
 
   return (
-    <div className="card">
-      <img src={image} alt={title} className="card-image" />
+    <Card sx={{ maxWidth: 350 }}>
 
-      <div className="card-content">
-        <h2>{title}</h2>
-        <p>{description}</p>
-        <button onClick={handleClick}>Дізнатися більше</button>
-      </div>
-    </div>
+      <CardMedia
+        component="img"
+        height="220"
+        image={image}
+        alt={title}
+      />
+
+      <CardContent>
+
+        <Typography
+          gutterBottom
+          variant="h5"
+        >
+          {title}
+        </Typography>
+
+        <Typography
+          variant="body2"
+          color="text.secondary"
+        >
+          {description}
+        </Typography>
+
+        <Button
+          variant="contained"
+          sx={{ marginTop: 2 }}
+          onClick={handleClick}
+        >
+          Дізнатися більше
+        </Button>
+
+      </CardContent>
+
+    </Card>
   );
 }
 
-export default Card;
+export default ProfileCard;
